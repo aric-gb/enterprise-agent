@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0",
+  "source_directory": "data/documents/markdown",
+  "processed_directory": "data/documents/processed",
+  "document_count": 12,
+  "documents": [
+    {
+      "doc_id": "kb-network-vpn-001",
+      "title": "VPN 无法连接处理规范",
+      "department": "信息技术部",
+      "category": "网络",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部服务台",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "VPN",
+        "远程接入",
+        "认证失败",
+        "网络排障"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "Cisco Secure Client Documentation",
+          "url": "https://www.cisco.com/c/en/us/support/security/secure-client/model.html"
+        },
+        {
+          "title": "Microsoft Windows Networking Troubleshooting",
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/"
+        }
+      ],
+      "source_file": "markdown/01-vpn-troubleshooting.md",
+      "processed_file": "processed/01-vpn-troubleshooting.md",
+      "sha256": "c40ff17e37bc828407049ea350b197f99a19969ef34b2aabc290d13feb8c2898",
+      "characters": 3347,
+      "lines": 155,
+      "heading_count": 14
+    },
+    {
+      "doc_id": "kb-mail-configuration-001",
+      "title": "邮箱配置和容量处理",
+      "department": "信息技术部",
+      "category": "邮件",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部协作服务组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "企业邮箱",
+        "邮箱容量",
+        "客户端配置",
+        "邮件收发失败"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "Microsoft Exchange mailbox size troubleshooting",
+          "url": "https://learn.microsoft.com/en-us/exchange/troubleshoot/user-and-shared-mailboxes/mailbox-size"
+        },
+        {
+          "title": "Microsoft Exchange Online mailbox quotas",
+          "url": "https://learn.microsoft.com/en-us/exchange/troubleshoot/user-and-shared-mailboxes/exchange-online-mailbox-quotas"
+        }
+      ],
+      "source_file": "markdown/02-email-configuration-and-quota.md",
+      "processed_file": "processed/02-email-configuration-and-quota.md",
+      "sha256": "3c3b78de00676ac287ab9b7d90b030ac78ce452d284f901d1ee2614b8c779058",
+      "characters": 2747,
+      "lines": 130,
+      "heading_count": 14
+    },
+    {
+      "doc_id": "kb-identity-password-reset-001",
+      "title": "密码重置规范",
+      "department": "信息技术部",
+      "category": "身份与账号",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部身份与访问组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "密码重置",
+        "账号锁定",
+        "多因素认证",
+        "身份核验"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "NIST Digital Identity Guidelines",
+          "url": "https://pages.nist.gov/800-63-4/"
+        }
+      ],
+      "source_file": "markdown/03-password-reset.md",
+      "processed_file": "processed/03-password-reset.md",
+      "sha256": "66e57359a743738b2f8027e5cad13f9c3ceeffd7837b74f56ddd255b931e1c79",
+      "characters": 2281,
+      "lines": 120,
+      "heading_count": 13
+    },
+    {
+      "doc_id": "kb-permission-gitlab-001",
+      "title": "GitLab 权限申请规范",
+      "department": "研发部",
+      "category": "权限管理",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "policy",
+      "owner": "研发效能组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "GitLab",
+        "代码仓库",
+        "角色权限",
+        "最小权限",
+        "权限审批"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "GitLab Roles and permissions",
+          "url": "https://docs.gitlab.com/user/permissions/"
+        },
+        {
+          "title": "GitLab Project members",
+          "url": "https://docs.gitlab.com/user/project/members/"
+        }
+      ],
+      "source_file": "markdown/04-gitlab-access-request.md",
+      "processed_file": "processed/04-gitlab-access-request.md",
+      "sha256": "912d77cfa235c6e0846fe9cec484154e79cda2aaf938f2215c2d489b61405d20",
+      "characters": 2372,
+      "lines": 118,
+      "heading_count": 11
+    },
+    {
+      "doc_id": "kb-production-server-access-001",
+      "title": "生产服务器访问规范",
+      "department": "信息技术部",
+      "category": "生产安全",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "policy",
+      "owner": "信息技术部生产运维组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "生产服务器",
+        "临时权限",
+        "双人审批",
+        "变更管理",
+        "操作审计"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "NIST SP 800-53 Security and Privacy Controls",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/05-production-server-access.md",
+      "processed_file": "processed/05-production-server-access.md",
+      "sha256": "623844373b8924ebd42c5402a4da5d19631b8d14cdb715f1671439874726f14d",
+      "characters": 2319,
+      "lines": 148,
+      "heading_count": 11
+    },
+    {
+      "doc_id": "kb-database-connection-001",
+      "title": "数据库连接故障排查",
+      "department": "信息技术部",
+      "category": "数据库",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部数据库组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "数据库连接",
+        "连接超时",
+        "认证失败",
+        "连接池",
+        "PostgreSQL"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "PostgreSQL Client Connection",
+          "url": "https://www.postgresql.org/docs/current/libpq-connect.html"
+        },
+        {
+          "title": "PostgreSQL Authentication Configuration",
+          "url": "https://www.postgresql.org/docs/current/auth-pg-hba-conf.html"
+        },
+        {
+          "title": "PostgreSQL Connection Configuration",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+        }
+      ],
+      "source_file": "markdown/06-database-connection-troubleshooting.md",
+      "processed_file": "processed/06-database-connection-troubleshooting.md",
+      "sha256": "8ba20473eb508a507939f9d3c5937f1c3fc3f5737946b5e30b08366ea43765ef",
+      "characters": 2692,
+      "lines": 130,
+      "heading_count": 12
+    },
+    {
+      "doc_id": "kb-identity-onboarding-001",
+      "title": "新员工账号开通规范",
+      "department": "信息技术部",
+      "category": "身份与账号",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部身份与访问组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "新员工",
+        "账号开通",
+        "入职",
+        "默认权限",
+        "身份核验"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "NIST SP 800-53 Account Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/07-new-employee-account-provisioning.md",
+      "processed_file": "processed/07-new-employee-account-provisioning.md",
+      "sha256": "409db843c58099c57a6a965397d3e85bc3045576553e52a83058af43bf883fdb",
+      "characters": 2081,
+      "lines": 118,
+      "heading_count": 11
+    },
+    {
+      "doc_id": "kb-identity-offboarding-001",
+      "title": "离职权限回收规范",
+      "department": "信息技术部",
+      "category": "身份与账号",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "procedure",
+      "owner": "信息技术部身份与访问组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "离职",
+        "权限回收",
+        "账号冻结",
+        "数据交接",
+        "审计"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "NIST SP 800-53 Access Control",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/08-offboarding-access-revocation.md",
+      "processed_file": "processed/08-offboarding-access-revocation.md",
+      "sha256": "cef3807d64c61a19806d62fe5b8cbcd31fb0d9081f612641008d6d59ae1909d2",
+      "characters": 2187,
+      "lines": 130,
+      "heading_count": 11
+    },
+    {
+      "doc_id": "kb-backup-standard-001",
+      "title": "数据备份规范",
+      "department": "信息技术部",
+      "category": "备份与恢复",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "standard",
+      "owner": "信息技术部备份与恢复组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "数据备份",
+        "恢复演练",
+        "RPO",
+        "RTO",
+        "备份加密"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "CISA Cyber Essentials Toolkit",
+          "url": "https://www.cisa.gov/cyber-essentials-toolkit"
+        },
+        {
+          "title": "NIST SP 800-53 Contingency Planning",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/09-data-backup-standard.md",
+      "processed_file": "processed/09-data-backup-standard.md",
+      "sha256": "3b5d8d195363df3d0f500d550c75282aee2a00bf08b824acfaf464aaf35dd2a8",
+      "characters": 2462,
+      "lines": 130,
+      "heading_count": 11
+    },
+    {
+      "doc_id": "kb-service-priority-001",
+      "title": "故障优先级判定标准",
+      "department": "信息技术部",
+      "category": "服务管理",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "standard",
+      "owner": "信息技术部服务管理组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "故障优先级",
+        "P1",
+        "P2",
+        "影响范围",
+        "响应时限",
+        "重大事件"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "Atlassian Incident Severity Levels",
+          "url": "https://www.atlassian.com/incident-management/devops/severity"
+        },
+        {
+          "title": "NIST SP 800-53 Incident Response",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/10-incident-priority-standard.md",
+      "processed_file": "processed/10-incident-priority-standard.md",
+      "sha256": "7a1e41328b7feab8c232fa9da635193422ce9f9e671ddb89292dd2ad4f52bd36",
+      "characters": 2486,
+      "lines": 131,
+      "heading_count": 15
+    },
+    {
+      "doc_id": "kb-service-high-risk-approval-001",
+      "title": "高风险操作审批制度",
+      "department": "信息技术部",
+      "category": "服务管理",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "policy",
+      "owner": "信息技术部变更管理组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "高风险操作",
+        "变更审批",
+        "双人复核",
+        "回滚方案",
+        "紧急变更"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "NIST SP 800-53 Configuration Change Control",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+        }
+      ],
+      "source_file": "markdown/11-high-risk-change-approval.md",
+      "processed_file": "processed/11-high-risk-change-approval.md",
+      "sha256": "5782e6cc7990a53e808736e07bd347b5fe6146f2a2e0a746d47301b1a7f902dd",
+      "characters": 2519,
+      "lines": 165,
+      "heading_count": 13
+    },
+    {
+      "doc_id": "kb-device-office-network-001",
+      "title": "办公网络和设备故障指南",
+      "department": "信息技术部",
+      "category": "终端与办公",
+      "version": "1.0",
+      "access_level": "internal",
+      "updated_at": "2026-11-30",
+      "document_type": "guide",
+      "owner": "信息技术部终端支持组",
+      "source_type": "synthetic",
+      "is_simulated": true,
+      "contains_real_pii": false,
+      "status": "active",
+      "keywords": [
+        "办公网络",
+        "Wi-Fi",
+        "打印机",
+        "蓝屏",
+        "电脑故障",
+        "终端支持"
+      ],
+      "synthetic_notice": "本文为虚构企业演示资料，仅用于 RAG 测试，不包含真实员工隐私或企业内部信息。",
+      "source_refs": [
+        {
+          "title": "Microsoft Windows Networking Troubleshooting",
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/"
+        },
+        {
+          "title": "Microsoft Windows Client Troubleshooting",
+          "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/"
+        }
+      ],
+      "source_file": "markdown/12-office-network-and-device-guide.md",
+      "processed_file": "processed/12-office-network-and-device-guide.md",
+      "sha256": "06ff6bdcc7de6afb6e642910ae29dd1eba5854e3a462b2b00adcaddf3611607a",
+      "characters": 2862,
+      "lines": 166,
+      "heading_count": 17
+    }
+  ]
+}

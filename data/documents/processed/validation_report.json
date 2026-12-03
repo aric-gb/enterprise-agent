@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "expected_document_count": 12,
+  "document_count": 12,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": []
+}

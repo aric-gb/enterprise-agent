@@ -1,0 +1,109 @@
+services:
+  # ========== 第一个服务：postgres + pgvector向量数据库 ==========
+  postgres:
+    # 使用带pgvector插件的postgres16镜像（专门存向量，RAG用）
+    image: pgvector/pgvector:pg16
+    # 给这个容器起固定名字，方便docker命令操作
+    container_name: enterprise-agent-postgres
+    # 重启策略：除非手动stop，否则挂了就自动重启
+    restart: unless-stopped
+    # 数据库环境变量（账号库名密码）
+    environment:
+      POSTGRES_DB: enterprise_agent # 数据库名字
+      POSTGRES_USER: agent_user # 数据库用户名
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_password}
+      # 解读：优先读.env里POSTGRES_PASSWORD；没有就默认值 change_this_password
+    ports:
+      - "5433:5432"
+      # 端口映射：宿主机5433 → 容器内5432（postgres默认端口）
+      # 你电脑连接数据库用 localhost:5433
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # 挂载命名卷：数据库数据存在卷postgres_data里，容器删了数据还在
+    healthcheck:
+      # 健康检查：判断数据库有没有正常就绪
+      test:
+        - CMD-SHELL
+        - pg_isready -U agent_user -d enterprise_agent
+      interval: 5s # 每5秒检查一次
+      timeout: 5s # 单次检查最多等5秒
+      retries: 10 # 失败重试10次，都失败就标记不健康
+      start_period: 10s # 启动前10秒不检查，给数据库初始化时间
+
+  # ========== 第二个服务：api后端（你的FastAPI） ==========
+  api:
+    build:
+      context: . # 构建上下文=当前目录，找Dockerfile
+      dockerfile: Dockerfile
+    image: enterprise-agent:compose # build完给镜像打这个标签
+    container_name: enterprise-agent-api
+    restart: unless-stopped
+    environment:
+      # 数据库连接串：注意！hostname是postgres（compose内部服务名，不用localhost）
+      DATABASE_URL: "postgresql+psycopg://agent_user:${POSTGRES_PASSWORD:-change_this_password}@postgres:5432/enterprise_agent"
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-60}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      EMBEDDING_TIMEOUT_SECONDS: ${EMBEDDING_TIMEOUT_SECONDS:-60}
+      EMBEDDING_MAX_RETRIES: ${EMBEDDING_MAX_RETRIES:-2}
+    ports:
+      - "8000:8000" # 宿主机8000映射容器8000，访问后端接口
+    depends_on:
+      postgres:
+        condition: service_healthy
+        # 重点：不是单纯等容器启动，要等postgres【健康就绪】才启动api
+    command:
+      - sh
+      - -c
+      - |
+        alembic upgrade head
+        python -m scripts.seed_data
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+      # 覆盖Dockerfile里原来的CMD！顺序执行3件事
+      # 1. alembic upgrade head：执行数据库迁移，建表
+      # 2. python -m scripts.seed_data：初始化种子数据
+      # 3. exec uvicorn 启动FastAPI服务
+    healthcheck:
+      # 健康检查：调用内部/health接口，看后端是否正常
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # ========== 第三个服务：streamlit前端 ==========
+  frontend:
+    # 复用刚才api构建出来的同一个镜像 enterprise-agent:compose
+    image: enterprise-agent:compose
+    container_name: enterprise-agent-frontend
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+      # compose内部DNS：用服务名 api 访问后端，不用ip
+    ports:
+      - "8501:8501" # streamlit默认端口
+    depends_on:
+      api:
+        condition: service_healthy
+        # 等后端api健康就绪之后，再启动前端
+    command:
+      - streamlit
+      - run
+      - frontend/streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      # 覆盖镜像默认命令，启动streamlit前端页面
+
+      # ========== 声明命名卷 ==========
+volumes:
+  postgres_data: # 这里只声明，docker会自动管理这个卷，数据持久化

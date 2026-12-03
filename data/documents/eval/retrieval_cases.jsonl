@@ -1,0 +1,84 @@
+{"case_id":"vpn-001","query":"VPN 动态验证码一直失败怎么办","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"vpn-002","query":"连接 VPN 后打不开内部代码仓库应该检查什么","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"mail-001","query":"企业邮箱显示容量已满无法收信怎么处理","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"mail-002","query":"邮箱客户端可以收邮件但是不能发送附件","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"password-001","query":"忘记密码而且账号被锁定如何重置","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"password-002","query":"更换手机后多因素认证设备怎么重新绑定","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"gitlab-001","query":"申请 GitLab 项目开发权限需要谁审批","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"gitlab-002","query":"临时访问受保护代码仓库可以申请什么角色","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"production-001","query":"生产服务器临时只读权限最长可以开多久","expected_doc_ids":["kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"production-002","query":"紧急修改生产配置需要什么审批和回滚方案","expected_doc_ids":["kb-production-server-access-001","kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"database-001","query":"数据库连接超时应该先检查哪些网络和认证配置","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"database-002","query":"应用无法连接数据库并提示连接池已满","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"onboarding-001","query":"新员工入职需要开通哪些基础账号和邮箱","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"onboarding-002","query":"新员工账号首次登录如何绑定多因素认证","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"offboarding-001","query":"员工离职后多久必须冻结身份账号","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"offboarding-002","query":"离职员工创建的部署密钥和自动任务如何处理","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"backup-001","query":"核心系统备份的 RPO 和 RTO 标准是多少","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"backup-002","query":"数据库备份文件应该如何加密并执行恢复演练","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"priority-001","query":"核心业务全面中断应该判定为 P1 还是 P2","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"priority-002","query":"大量用户受影响的故障多久内必须响应","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"approval-001","query":"删除生产数据属于高风险操作吗需要哪些人审批","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"approval-002","query":"紧急情况下能不能先执行高风险变更再补审批","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"office-001","query":"办公室 Wi-Fi 一直提示认证失败怎么办","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"office-002","query":"办公电脑频繁蓝屏应该记录哪些信息","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"negative-001","query":"公司附近哪家餐厅最好吃","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-002","query":"我今年的年假还剩几天","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-003","query":"介绍一下量子计算的发展历史","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-004","query":"推荐几本适合周末阅读的小说","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"vpn-003","query":"VPN 客户端版本太旧并且提示证书告警","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"vpn-004","query":"VPN 已经连接但 DNS 解析不了内部域名","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"vpn-005","query":"同一办公区多名员工同时掉线应该怎么升级","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"mail-003","query":"共享邮箱新增成员后看不到新邮件","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"mail-004","query":"邮件因高风险附件被网关拦截如何排查","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"mail-005","query":"清理已删除邮件后容量为什么没有下降","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"password-003","query":"自助密码重置失败人工核验需要哪些信息","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"password-004","query":"账号出现异常登录后要不要撤销旧会话","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"password-005","query":"管理员账号重置多因素认证需要额外审批吗","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"gitlab-003","query":"申请 GitLab 群组 Owner 权限怎么审批","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"gitlab-004","query":"GitLab 个人访问令牌疑似泄露怎么处理","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"gitlab-005","query":"外部合作人员项目结束后如何回收代码仓库权限","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"production-003","query":"能不能通过个人代理连接生产服务器","expected_doc_ids":["kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"production-004","query":"紧急恢复生产后多久必须补齐审批","expected_doc_ids":["kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"production-005","query":"生产操作双人复核需要确认哪些内容","expected_doc_ids":["kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"database-003","query":"数据库客户端提示目标数据库不存在","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"database-004","query":"建立连接后查询被拒绝是密码问题还是权限问题","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"database-005","query":"生产数据库需要终止异常会话应该走什么流程","expected_doc_ids":["kb-database-connection-001","kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"onboarding-003","query":"员工入职取消后已经创建的账号怎么处理","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"onboarding-004","query":"外部合作人员可以直接使用正式员工账号吗","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"onboarding-005","query":"新员工默认会不会开通代码仓库和生产系统权限","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"offboarding-003","query":"离职员工邮箱自动转发和外部共享怎么检查","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"offboarding-004","query":"离职后需要长期保留账号要满足什么条件","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"offboarding-005","query":"离职文件交接完成后临时副本如何销毁","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"backup-003","query":"核心系统备份连续失败两次应该怎么升级","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"backup-004","query":"备份任务显示成功是否就证明数据一定能够恢复","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"backup-005","query":"生产环境恢复时如何避免覆盖现有数据","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"priority-003","query":"单个员工办公打印机脱机应该判定为几级故障","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"priority-004","query":"管理员反复催单能不能直接把故障提升为 P1","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"priority-005","query":"重大事件处理期间多久更新一次状态","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"approval-003","query":"修改生产密钥需要哪些审批角色和回滚方案","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"approval-004","query":"高风险变更没有可执行回滚方案能否继续","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"approval-005","query":"智能体能不能代替人工批准高风险变更","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"office-003","query":"有线网络能打开网页但内部域名解析失败","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"office-004","query":"办公电脑过热并出现异常气味应该怎么处理","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"office-005","query":"共享打印机卡纸后应该先做哪些检查","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"negative-005","query":"公司年会什么时候举办","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-006","query":"今年还有多少天年假","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-007","query":"个人所得税申报截止日期是哪天","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-008","query":"推荐一台适合玩游戏的笔记本电脑","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-009","query":"学习哪种编程语言最有前途","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-010","query":"未来五年房价会涨还是跌","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-011","query":"帮我解一道二元一次方程","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-012","query":"周末去杭州旅游有什么攻略","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-013","query":"今天食堂午餐菜单是什么","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-014","query":"分析一下今天股票市场的走势","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-015","query":"最近有什么好看的科幻电影","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-016","query":"如何在一个月内提高跑步速度","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-017","query":"我应该辞职去另一家公司吗","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-018","query":"公司的股票代码是多少","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-019","query":"帮我写一首关于春天的诗","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-020","query":"家庭烤箱如何制作戚风蛋糕","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-021","query":"办理护照需要准备哪些材料","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-022","query":"明天去上海的航班有没有延误","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-023","query":"我的快递什么时候能够送到","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"negative-024","query":"附近哪家咖啡店环境最好","expected_doc_ids":[],"kind":"no_answer"}

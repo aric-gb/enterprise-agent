@@ -1,0 +1,8 @@
+{
+  "document_count": 12,
+  "chunk_count": 135,
+  "min_characters": 60,
+  "max_characters": 338,
+  "average_characters": 156.24,
+  "output": "data\\documents\\chunks\\knowledge_chunks.jsonl"
+}

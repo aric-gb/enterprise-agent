@@ -53,6 +53,7 @@ pydantic==2.14.3
 pydantic-settings==2.16.3
 pydantic_core==2.50.4
 pydeck==0.9.3
+pgvector==0.5.1
 Pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
