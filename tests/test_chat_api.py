@@ -1,5 +1,6 @@
+import json
 from types import SimpleNamespace
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -8,7 +9,7 @@ from app.api.dependencies import (
     get_chat_llm_client,
     get_knowledge_search,
 )
-from app.db.models import ChatSession, Employee, Ticket
+from app.db.models import AgentTask, ChatSession, Employee, Ticket
 from app.db.session import SessionLocal
 from app.main import app
 from app.services.knowledge_service import KnowledgeHit
@@ -91,6 +92,152 @@ def test_chat_without_tool() -> None:
         assert response.json()["ticket"] is None
         assert response.json()["tool_trace"] == []
         assert response.json()["sources"] == []
+
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_chat_returns_queryable_observability_trace() -> None:
+    fake_client = FakeLLMClient(
+        [final_response("你好，请问有什么可以帮你？")]
+    )
+
+    app.dependency_overrides[get_chat_llm_client] = lambda: fake_client
+    app.dependency_overrides[get_knowledge_search] = lambda: no_knowledge
+
+    try:
+        response = client.post(
+            "/api/chat",
+            json={"message": "你好"},
+        )
+
+        assert response.status_code == 200
+        trace_id = response.json()["trace_id"]
+        assert trace_id
+
+        trace_response = client.get(
+            f"/api/observability/traces/{trace_id}"
+        )
+        assert trace_response.status_code == 200
+
+        trace = trace_response.json()
+        assert trace["trace_id"] == trace_id
+        assert trace["session_id"]
+        assert trace["status"] == "success"
+        assert trace["spans"]
+
+        span_names = {span["name"] for span in trace["spans"]}
+        assert "agent.chat" in span_names
+        assert "agent.node.router" in span_names
+        assert "agent.node.llm" in span_names
+
+        for span in trace["spans"]:
+            assert span["trace_id"] == trace_id
+            assert span["span_id"]
+            assert span["latency_ms"] >= 0
+            assert span["status"] in {"success", "failed"}
+
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_chat_stream_emits_live_span_events() -> None:
+    fake_client = FakeLLMClient(
+        [final_response("你好，请问有什么可以帮你？")]
+    )
+
+    app.dependency_overrides[get_chat_llm_client] = lambda: fake_client
+    app.dependency_overrides[get_knowledge_search] = lambda: no_knowledge
+    session_id = ""
+
+    try:
+        response = client.post(
+            "/api/chat/stream",
+            params={"stream_id": str(uuid4())},
+            json={"message": "你好"},
+        )
+
+        assert response.status_code == 200
+        events = [
+            json.loads(line)
+            for line in response.text.splitlines()
+            if line.strip()
+        ]
+        assert events[0]["type"] == "trace_started"
+        assert events[-1]["type"] == "completed"
+        assert any(
+            event["type"] == "span_started"
+            for event in events
+        )
+        assert any(
+            event["type"] == "span_finished"
+            for event in events
+        )
+
+        root = events[0]["trace"]
+        agent_started = next(
+            event["span"]
+            for event in events
+            if event["type"] == "span_started"
+            and event["span"]["name"] == "agent.chat"
+        )
+        assert agent_started["parent_span_id"] == root["span_id"]
+
+        completed = events[-1]
+        result = completed["response"]
+        session_id = result["session_id"]
+        assert result["trace_id"] == root["trace_id"]
+        assert completed["trace"]["status"] == "success"
+
+        span_types = {
+            event["span"]["type"]
+            for event in events
+            if event["type"] in {"span_started", "span_finished"}
+        }
+        assert {"Agent", "Node"}.issubset(span_types)
+
+    finally:
+        app.dependency_overrides.clear()
+
+        if session_id:
+            with SessionLocal() as db:
+                session = db.get(ChatSession, UUID(session_id))
+                if session is not None:
+                    db.delete(session)
+                    db.commit()
+
+
+def test_chat_stream_emits_failed_event_for_missing_session() -> None:
+    fake_client = FakeLLMClient([])
+
+    app.dependency_overrides[get_chat_llm_client] = lambda: fake_client
+    app.dependency_overrides[get_knowledge_search] = lambda: no_knowledge
+
+    try:
+        response = client.post(
+            "/api/chat/stream",
+            params={"stream_id": str(uuid4())},
+            json={
+                "session_id": str(uuid4()),
+                "message": "你好",
+            },
+        )
+
+        assert response.status_code == 200
+        events = [
+            json.loads(line)
+            for line in response.text.splitlines()
+            if line.strip()
+        ]
+        assert events[-1]["type"] == "failed"
+        assert events[-1]["status_code"] == 404
+        assert all(
+            not (
+                event.get("type") == "span_finished"
+                and event["span"]["name"] == "agent.chat"
+            )
+            for event in events
+        )
 
     finally:
         app.dependency_overrides.clear()
@@ -258,6 +405,82 @@ def test_chat_persists_multi_turn_history() -> None:
 
         if session_id:
             with SessionLocal() as db:
+                session = db.get(ChatSession, UUID(session_id))
+                if session is not None:
+                    db.delete(session)
+                    db.commit()
+
+
+def test_chat_routes_complex_task_and_returns_report() -> None:
+    fake_client = FakeLLMClient([])
+
+    def fake_knowledge(*args, **kwargs) -> list[KnowledgeHit]:
+        return [
+            KnowledgeHit(
+                chunk_id="kb-network-vpn-001:complex",
+                doc_id="kb-network-vpn-001",
+                title="VPN 无法连接处理规范",
+                version="1.0",
+                section_path="VPN 无法连接处理规范 > 4. 排查与处理流程",
+                content="检查网络和账号状态。",
+                access_level="internal",
+                similarity=0.8,
+            )
+        ]
+
+    app.dependency_overrides[get_chat_llm_client] = lambda: fake_client
+    app.dependency_overrides[get_knowledge_search] = lambda: fake_knowledge
+
+    task_id = ""
+    session_id = ""
+
+    try:
+        with SessionLocal() as db:
+            actor_employee_id = db.scalar(
+                select(Employee.id).where(Employee.name == "李伟")
+            )
+        assert actor_employee_id is not None
+
+        response = client.post(
+            "/api/chat",
+            json={
+                "message": (
+                    "检查最近30天的 IT 故障工单，找出重复问题，"
+                    "查询相关制度并生成故障分析报告"
+                ),
+                "actor_employee_id": actor_employee_id,
+            },
+        )
+
+        assert response.status_code == 200
+        body = response.json()
+        task_id = body["task_id"]
+        session_id = body["session_id"]
+
+        assert body["task_status"] == "completed"
+        assert len(body["task_plan"]["steps"]) == 5
+        assert "# IT 故障分析报告" in body["reply"]
+        assert "# IT 故障分析报告" in body["report_markdown"]
+        assert body["task_verification"]["passed"] is True
+
+        task_response = client.get(
+            f"/api/tasks/{task_id}",
+            params={"actor_employee_id": actor_employee_id},
+        )
+        assert task_response.status_code == 200
+        assert len(task_response.json()["steps"]) == 5
+
+    finally:
+        app.dependency_overrides.clear()
+
+        with SessionLocal() as db:
+            if task_id:
+                task = db.get(AgentTask, UUID(task_id))
+                if task is not None:
+                    db.delete(task)
+                    db.commit()
+
+            if session_id:
                 session = db.get(ChatSession, UUID(session_id))
                 if session is not None:
                     db.delete(session)

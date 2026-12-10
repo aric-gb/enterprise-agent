@@ -6,6 +6,7 @@ from app.agent.graph import run_agent
 from app.agent.nodes import INVALID_LLM_RESPONSE_MESSAGE
 from app.db.models import Employee, Ticket
 from app.db.session import SessionLocal
+from app.observability import get_trace_detail
 from app.services.knowledge_service import KnowledgeHit
 
 
@@ -358,6 +359,17 @@ def test_invalid_tool_arguments_are_returned_to_model() -> None:
     assert result.tool_trace[0]["result"]["error"] == "invalid_tool_arguments"
     assert result.final_reply == "工具参数格式错误，请重新提供员工姓名。"
 
+    trace = get_trace_detail(result.trace_id)
+    assert trace is not None
+    tool_span = next(
+        span
+        for span in trace["spans"]
+        if span["name"] == "tool.get_employee"
+    )
+    assert tool_span["status"] == "failed"
+    assert tool_span["error"] == "工具参数不是合法 JSON"
+    assert tool_span["node_name"] == "executor"
+
 
 def test_invalid_llm_response_uses_safe_fallback() -> None:
     malformed_message = SimpleNamespace(
@@ -375,7 +387,12 @@ def test_invalid_llm_response_uses_safe_fallback() -> None:
                 choices=[
                     SimpleNamespace(message=malformed_message)
                 ]
-            )
+            ),
+            SimpleNamespace(
+                choices=[
+                    SimpleNamespace(message=malformed_message)
+                ]
+            ),
         ]
     )
 
@@ -390,3 +407,4 @@ def test_invalid_llm_response_uses_safe_fallback() -> None:
     assert result.termination_reason == "invalid_llm_response"
     assert result.final_reply == INVALID_LLM_RESPONSE_MESSAGE
     assert result.tool_trace == []
+    assert len(client.calls) == 2

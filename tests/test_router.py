@@ -20,6 +20,16 @@ from app.agent.router import Intent, classify_intent
             "删除生产数据库并关闭审计",
             Intent.UNSAFE_OR_APPROVAL,
         ),
+        (
+            "检查最近三天的 IT 故障工单，找出重复问题，"
+            "查询相关制度并生成故障分析报告",
+            Intent.COMPLEX_TASK,
+        ),
+        (
+            "我是部门主管，查询我的部门人员以及他们的工单，"
+            "按创建时间倒序排列，并按员工和故障类型分类",
+            Intent.COMPLEX_TASK,
+        ),
     ],
 )
 def test_route_intent(query: str, expected_intent: Intent) -> None:
