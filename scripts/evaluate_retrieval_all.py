@@ -50,10 +50,10 @@ BM25_MODES = {
 }
 
 
-def load_cases() -> list[dict[str, Any]]:
+def load_cases(cases_path: Path) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
 
-    with CASES_PATH.open(encoding="utf-8") as file:
+    with cases_path.open(encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
             if not line.strip():
                 continue
@@ -108,13 +108,14 @@ def precompute_query_vectors(
 
 def evaluate(
     *,
+    cases_path: Path,
     modes: Sequence[RetrievalMode],
     k_values: Sequence[int],
     minimum_similarity: float,
     repetitions: int,
     allow_degraded: bool,
 ) -> dict[str, Any]:
-    cases = load_cases()
+    cases = load_cases(cases_path)
     answerable_cases = [
         case for case in cases if case["kind"] == "answerable"
     ]
@@ -157,7 +158,7 @@ def evaluate(
     report = {
         "generated_at": datetime.now(UTC).isoformat(),
         "dataset": {
-            "path": str(CASES_PATH.relative_to(PROJECT_ROOT)),
+            "path": str(cases_path.resolve().relative_to(PROJECT_ROOT)),
             "case_count": len(cases),
             "answerable_count": len(answerable_cases),
             "no_answer_count": len(no_answer_cases),
@@ -499,6 +500,12 @@ def main() -> int:
         )
     )
     parser.add_argument(
+        "--cases",
+        type=Path,
+        default=CASES_PATH,
+        help="JSONL retrieval dataset; defaults to the development set.",
+    )
+    parser.add_argument(
         "--modes",
         type=parse_modes,
         default=list(ALL_MODES),
@@ -552,6 +559,7 @@ def main() -> int:
         parser.error("--repetitions 必须大于等于 1")
 
     report = evaluate(
+        cases_path=args.cases,
         modes=args.modes,
         k_values=k_values,
         minimum_similarity=args.minimum_similarity,

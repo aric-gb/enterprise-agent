@@ -1,0 +1,24 @@
+{"case_id":"holdout-vpn-01","query":"人在家里，VPN 一直卡在登录验证，换了手机热点也进不去","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"holdout-vpn-02","query":"云办公客户端已经显示在线，但公司内网页面全都打不开","expected_doc_ids":["kb-network-vpn-001"],"kind":"answerable"}
+{"case_id":"holdout-mail-01","query":"同事说邮件退回来了，我的 Foxmail 却一点报错都没有","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"holdout-mail-02","query":"共享收件箱原本能用，今天突然少了好几封外部邮件","expected_doc_ids":["kb-mail-configuration-001"],"kind":"answerable"}
+{"case_id":"holdout-password-01","query":"电脑和手机都丢了，密码和短信验证码都没法用，账号还能找回吗","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"holdout-password-02","query":"连续输错几次后账户被冻住，客服会不会直接给我临时密码","expected_doc_ids":["kb-identity-password-reset-001"],"kind":"answerable"}
+{"case_id":"holdout-gitlab-01","query":"只是要拉取私有仓库的代码做排障，最少给我什么代码平台角色","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"holdout-gitlab-02","query":"外包同学的代码权限到了合同结束那天系统会自动收回吗","expected_doc_ids":["kb-permission-gitlab-001"],"kind":"answerable"}
+{"case_id":"holdout-production-01","query":"夜里登录跳板机看日志，临时账号一般几个小时会失效","expected_doc_ids":["kb-production-server-access-001"],"kind":"answerable"}
+{"case_id":"holdout-production-02","query":"线上事故已经在恢复了，没来得及写变更单，后面怎么补手续","expected_doc_ids":["kb-production-server-access-001","kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"holdout-database-01","query":"服务启动时报数据库连接耗尽，我应该先查应用还是先调大连接上限","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"holdout-database-02","query":"登录数据库成功了，可是执行一张表就提示没权限","expected_doc_ids":["kb-database-connection-001"],"kind":"answerable"}
+{"case_id":"holdout-onboarding-01","query":"实习生第一天报到，普通账号之外能不能顺手把仓库和财务系统一起开好","expected_doc_ids":["kb-identity-onboarding-001"],"kind":"answerable"}
+{"case_id":"holdout-offboarding-01","query":"研发同学今天办完离职，他留下的机器人账号和部署密钥谁来接手","expected_doc_ids":["kb-identity-offboarding-001"],"kind":"answerable"}
+{"case_id":"holdout-backup-01","query":"备份平台每晚都显示成功，季度演练为什么还要真的恢复一次","expected_doc_ids":["kb-backup-standard-001"],"kind":"answerable"}
+{"case_id":"holdout-priority-01","query":"凌晨付款系统整体挂了，怎么判定故障等级和第一次响应时间","expected_doc_ids":["kb-service-priority-001"],"kind":"answerable"}
+{"case_id":"holdout-approval-01","query":"准备改线上防火墙并且关闭审计，能不能由 AI 服务台直接批准","expected_doc_ids":["kb-service-high-risk-approval-001"],"kind":"answerable"}
+{"case_id":"holdout-office-01","query":"笔记本有焦味并且会突然重启，现在还能继续拿它处理报销吗","expected_doc_ids":["kb-device-office-network-001"],"kind":"answerable"}
+{"case_id":"holdout-negative-01","query":"明天上海到深圳的高铁还有二等座吗","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"holdout-negative-02","query":"研发部今年年终奖大概发几个月","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"holdout-negative-03","query":"帮我对比一下 MacBook 和小新哪个更适合打游戏","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"holdout-negative-04","query":"公司楼下哪家面馆中午不排队","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"holdout-negative-05","query":"用 Python 写一个快速排序并解释时间复杂度","expected_doc_ids":[],"kind":"no_answer"}
+{"case_id":"holdout-negative-06","query":"明年的国庆节放假安排出来了吗","expected_doc_ids":[],"kind":"no_answer"}

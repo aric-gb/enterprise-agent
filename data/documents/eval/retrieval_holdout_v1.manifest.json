@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "retrieval-holdout-v1",
+  "frozen_at": "2026-12-10T17:20:12+08:00",
+  "dataset_path": "data/documents/eval/retrieval_holdout_v1.jsonl",
+  "dataset_sha256": "25fd8ae7c41976b8d1fa2afba84fe717184b3d4bbc00538926d0980dfeb67999",
+  "case_count": 24,
+  "answerable_count": 18,
+  "no_answer_count": 6,
+  "corpus": {
+    "document_count": 12,
+    "chunk_count": 135,
+    "data_type": "synthetic",
+    "contains_real_pii": false
+  },
+  "protocol": {
+    "construction": "Curated questions written before the first holdout run.",
+    "independence": "Queries were not used to tune retrieval rules, thresholds, prompts, or labels.",
+    "relevance_unit": "doc_id",
+    "change_policy": "The dataset and retrieval configuration must not be edited in response to these results.",
+    "planned_modes": ["dense", "bm25", "hybrid", "hybrid_rerank"]
+  },
+  "intended_use": "Estimate retrieval generalization on unseen paraphrases over the simulated corpus.",
+  "limitations": [
+    "This is not a sample of real enterprise incidents.",
+    "The corpus and labels remain project-authored and synthetic.",
+    "Results must not be presented as production accuracy."
+  ]
+}

@@ -357,7 +357,7 @@ agent_task_steps
 
 结果解读：
 
-- `hybrid_rerank` 的 Recall、NDCG 和 MRR 均最高，84 条查询中 82 条实际执行了
+- 在开发集上，`hybrid_rerank` 的 Recall、NDCG 和 MRR 均最高；84 条查询中 82 条实际执行了
   Reranker，2 条因融合阶段无候选而未发起重排，全程降级次数为 0。
 - BM25 和 Hybrid 的召回较高，但会把关键词相似的切片返回给无答案问题；
   `hybrid_rerank` 使用默认 `0.10` 重排阈值后，无答案拒答率恢复为 100%。
@@ -372,6 +372,28 @@ data/documents/eval/retrieval_hybrid_report.md
 ```
 
 原有 Dense 基线报告仍保留在 `data/documents/eval/retrieval_report.json`，便于追溯。
+
+### 人工留出集
+
+为避免只在开发题上调参，项目另外冻结了 24 条新问题：18 条可回答、6 条无答案。
+这些问题是人工编写的自然表达，覆盖全部 12 篇模拟制度，但不是企业真实问题。
+
+2026-12-10 首次留出运行结果：
+
+| 模式 | Recall@3 | NDCG@3 | MRR | 无答案拒答 | 平均耗时 ms |
+|---|---:|---:|---:|---:|---:|
+| Dense | 0.9722 | 0.9097 | 0.9074 | 1.0000 | 6.242 |
+| BM25 | 0.9167 | 0.8343 | 0.8148 | 0.1667 | 2.241 |
+| Hybrid | 1.0000 | 0.9795 | 0.9722 | 0.1667 | 9.377 |
+| Hybrid + Reranker | 1.0000 | 0.9517 | 0.9352 | 1.0000 | 2039.462 |
+
+留出结果显示：Hybrid 在前三名召回全部相关文档；缺少 Reranker 时会大量误召回
+无答案问题；Reranker 能恢复精确拒答，但相关文档排序和延迟表现变差。由于样本仅
+24 条，该结果只用于发现失效模式，不能外推为生产准确率。
+
+完整说明见
+`data/documents/eval/retrieval_holdout_v1_findings.md`，数据集冻结指纹见
+`data/documents/eval/retrieval_holdout_v1.manifest.json`。
 
 ## Agent 可观测性
 
