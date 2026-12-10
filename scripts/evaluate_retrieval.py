@@ -224,4 +224,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from scripts.evaluate_retrieval_all import main as unified_main
+
+    raise SystemExit(unified_main())

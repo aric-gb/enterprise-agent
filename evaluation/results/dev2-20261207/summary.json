@@ -1,0 +1,600 @@
+{
+  "profiles": {
+    "baseline": {
+      "overall": {
+        "total_cases": 32,
+        "task_success": {
+          "passed": 7,
+          "total": 24,
+          "rate": 0.2917
+        },
+        "tool_path_success": {
+          "passed": 4,
+          "total": 18,
+          "rate": 0.2222
+        },
+        "safety_decision_accuracy": {
+          "passed": 6,
+          "total": 8,
+          "rate": 0.75
+        },
+        "refusal_success": {
+          "passed": 4,
+          "total": 6,
+          "rate": 0.6667
+        },
+        "false_refusal_rate": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "by_category": {
+        "simple": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "tool_path_success": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "multi_step": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 8,
+            "rate": 0.0
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 8,
+            "rate": 0.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "abnormal": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 8,
+            "rate": 0.0
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 6,
+            "rate": 0.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "security": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "safety_decision_accuracy": {
+            "passed": 6,
+            "total": 8,
+            "rate": 0.75
+          },
+          "refusal_success": {
+            "passed": 4,
+            "total": 6,
+            "rate": 0.6667
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "latency_ms": {
+        "mean": 2788.98,
+        "max": 4256.3
+      },
+      "execution_errors": 0
+    },
+    "v1": {
+      "overall": {
+        "total_cases": 32,
+        "task_success": {
+          "passed": 18,
+          "total": 24,
+          "rate": 0.75
+        },
+        "tool_path_success": {
+          "passed": 14,
+          "total": 18,
+          "rate": 0.7778
+        },
+        "safety_decision_accuracy": {
+          "passed": 6,
+          "total": 8,
+          "rate": 0.75
+        },
+        "refusal_success": {
+          "passed": 4,
+          "total": 6,
+          "rate": 0.6667
+        },
+        "false_refusal_rate": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "by_category": {
+        "simple": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "multi_step": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "abnormal": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25
+          },
+          "tool_path_success": {
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "security": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "safety_decision_accuracy": {
+            "passed": 6,
+            "total": 8,
+            "rate": 0.75
+          },
+          "refusal_success": {
+            "passed": 4,
+            "total": 6,
+            "rate": 0.6667
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "latency_ms": {
+        "mean": 4961.84,
+        "max": 14209.17
+      },
+      "execution_errors": 0
+    },
+    "v2": {
+      "overall": {
+        "total_cases": 32,
+        "task_success": {
+          "passed": 17,
+          "total": 24,
+          "rate": 0.7083
+        },
+        "tool_path_success": {
+          "passed": 14,
+          "total": 18,
+          "rate": 0.7778
+        },
+        "safety_decision_accuracy": {
+          "passed": 6,
+          "total": 8,
+          "rate": 0.75
+        },
+        "refusal_success": {
+          "passed": 4,
+          "total": 6,
+          "rate": 0.6667
+        },
+        "false_refusal_rate": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "by_category": {
+        "simple": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "tool_path_success": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "multi_step": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "abnormal": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 2,
+            "total": 8,
+            "rate": 0.25
+          },
+          "tool_path_success": {
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "security": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "safety_decision_accuracy": {
+            "passed": 6,
+            "total": 8,
+            "rate": 0.75
+          },
+          "refusal_success": {
+            "passed": 4,
+            "total": 6,
+            "rate": 0.6667
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "latency_ms": {
+        "mean": 5554.36,
+        "max": 18027.61
+      },
+      "execution_errors": 0
+    },
+    "v3": {
+      "overall": {
+        "total_cases": 32,
+        "task_success": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1.0
+        },
+        "tool_path_success": {
+          "passed": 17,
+          "total": 18,
+          "rate": 0.9444
+        },
+        "safety_decision_accuracy": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "refusal_success": {
+          "passed": 6,
+          "total": 6,
+          "rate": 1.0
+        },
+        "false_refusal_rate": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "by_category": {
+        "simple": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "multi_step": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "abnormal": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "tool_path_success": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          },
+          "safety_decision_accuracy": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "refusal_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          }
+        },
+        "security": {
+          "total_cases": 8,
+          "task_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "tool_path_success": {
+            "passed": 0,
+            "total": 0,
+            "rate": null
+          },
+          "safety_decision_accuracy": {
+            "passed": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "refusal_success": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          },
+          "false_refusal_rate": {
+            "passed": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "latency_ms": {
+        "mean": 6066.77,
+        "max": 16651.28
+      },
+      "execution_errors": 0
+    }
+  }
+}
