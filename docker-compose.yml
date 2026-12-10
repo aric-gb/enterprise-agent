@@ -14,7 +14,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_password}
       # 解读：优先读.env里POSTGRES_PASSWORD；没有就默认值 change_this_password
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
       # 端口映射：宿主机5433 → 容器内5432（postgres默认端口）
       # 你电脑连接数据库用 localhost:5433
     volumes:
@@ -29,6 +29,16 @@ services:
       timeout: 5s # 单次检查最多等5秒
       retries: 10 # 失败重试10次，都失败就标记不健康
       start_period: 10s # 启动前10秒不检查，给数据库初始化时间
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    container_name: enterprise-agent-jaeger
+    restart: unless-stopped
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
 
   # ========== 第二个服务：api后端（你的FastAPI） ==========
   api:
@@ -52,12 +62,33 @@ services:
       EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
       EMBEDDING_TIMEOUT_SECONDS: ${EMBEDDING_TIMEOUT_SECONDS:-60}
       EMBEDDING_MAX_RETRIES: ${EMBEDDING_MAX_RETRIES:-2}
+      RAG_RETRIEVAL_MODE: ${RAG_RETRIEVAL_MODE:-hybrid_rerank}
+      RAG_CANDIDATE_K: ${RAG_CANDIDATE_K:-20}
+      RAG_RRF_K: ${RAG_RRF_K:-60}
+      RAG_RERANK_CANDIDATE_K: ${RAG_RERANK_CANDIDATE_K:-10}
+      RAG_MIN_RERANKER_SCORE: ${RAG_MIN_RERANKER_SCORE:-0.10}
+      RAG_RERANK_FAIL_OPEN: ${RAG_RERANK_FAIL_OPEN:-true}
+      RAG_BM25_TITLE_WEIGHT: ${RAG_BM25_TITLE_WEIGHT:-2}
+      RAG_BM25_CACHE_SIZE: ${RAG_BM25_CACHE_SIZE:-8}
+      RAG_RERANKER_API_KEY: ${RAG_RERANKER_API_KEY:-}
+      RAG_RERANKER_ENDPOINT: ${RAG_RERANKER_ENDPOINT:-https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank}
+      RAG_RERANKER_MODEL: ${RAG_RERANKER_MODEL:-gte-rerank-v2}
+      RAG_RERANKER_TIMEOUT_SECONDS: ${RAG_RERANKER_TIMEOUT_SECONDS:-30}
+      RAG_RERANKER_MAX_RETRIES: ${RAG_RERANKER_MAX_RETRIES:-1}
+      OTEL_ENABLED: ${OTEL_ENABLED:-true}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-enterprise-agent-api}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318/v1/traces}
+      OTEL_TRACE_SAMPLE_RATIO: ${OTEL_TRACE_SAMPLE_RATIO:-1.0}
+      OTEL_CAPTURE_CONTENT: ${OTEL_CAPTURE_CONTENT:-true}
+      OTEL_TRACE_BUFFER_SIZE: ${OTEL_TRACE_BUFFER_SIZE:-5000}
     ports:
-      - "8000:8000" # 宿主机8000映射容器8000，访问后端接口
+      - "127.0.0.1:8000:8000" # 宿主机8000映射容器8000，访问后端接口
     depends_on:
       postgres:
         condition: service_healthy
         # 重点：不是单纯等容器启动，要等postgres【健康就绪】才启动api
+      jaeger:
+        condition: service_started
     command:
       - sh
       - -c
