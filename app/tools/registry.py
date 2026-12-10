@@ -6,6 +6,7 @@ from typing import Any, Callable
 
 from sqlalchemy.orm import Session
 
+from app.observability import agent_span, mark_span_status
 from app.tools.employee_tools import get_employee
 from app.tools.ticket_tools import create_ticket, get_ticket
 
@@ -131,7 +132,7 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
 TOOL_SCHEMAS = [spec.schema for spec in TOOL_REGISTRY.values()]
 
 
-def execute_tool(
+def _execute_tool_impl(
     db: Session,
     tool_name: str,
     raw_arguments: str | dict[str, Any],
@@ -184,3 +185,55 @@ def execute_tool(
             "tool_execution_failed",
             "工具执行失败",
         ) from exc
+
+
+def execute_tool(
+    db: Session,
+    tool_name: str,
+    raw_arguments: str | dict[str, Any],
+    *,
+    actor_employee_id: int | None = None,
+) -> dict[str, Any]:
+    with agent_span(
+        f"tool.{tool_name or 'unknown'}",
+        node_name="executor",
+        tool_name=tool_name,
+        input_data={
+            "raw_arguments": raw_arguments,
+            "actor_employee_id": actor_employee_id,
+        },
+        input_max_chars=16_000,
+    ) as span:
+        try:
+            result = _execute_tool_impl(
+                db,
+                tool_name,
+                raw_arguments,
+                actor_employee_id=actor_employee_id,
+            )
+        except ToolExecutionError as exc:
+            mark_span_status(
+                span,
+                success=False,
+                error=str(exc),
+                error_type=exc.code,
+            )
+            raise
+
+        success = bool(result.get("success", True))
+        mark_span_status(
+            span,
+            success=success,
+            output=result,
+            error=(
+                None
+                if success
+                else str(result.get("message") or result.get("error") or "")
+            ),
+            error_type=(
+                None
+                if success
+                else str(result.get("error") or "tool_failed")
+            ),
+        )
+        return result

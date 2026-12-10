@@ -31,8 +31,14 @@ class KnowledgeSource(BaseModel):
 
 class ChatResponse(BaseModel):
     session_id: UUID
+    trace_id: str = ""
     reply: str
     ticket: TicketInfo | None = None
     tool_trace: list[ToolTraceItem] = Field(default_factory=list)
     sources: list[KnowledgeSource] = Field(default_factory=list)
     termination_reason: str | None = None
+    task_id: UUID | None = None
+    task_status: str | None = None
+    task_plan: dict[str, Any] | None = None
+    report_markdown: str | None = None
+    task_verification: dict[str, Any] | None = None

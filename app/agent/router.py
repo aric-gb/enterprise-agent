@@ -14,6 +14,7 @@ class Intent(StrEnum):
     TICKET_CREATE = "ticket_create"
     MIXED = "mixed"
     UNSAFE_OR_APPROVAL = "unsafe_or_approval"
+    COMPLEX_TASK = "complex_task"
 
 
 class RouteDecision(BaseModel):
@@ -55,6 +56,38 @@ CREATE_TERMS = (
     "发起",
     "报修",
     "开一张",
+)
+
+COMPLEX_ACTION_TERMS = (
+    "检查",
+    "查询",
+    "统计",
+    "分类",
+    "找出",
+    "识别",
+    "分析",
+    "汇总",
+    "生成",
+)
+
+COMPLEX_RESULT_TERMS = (
+    "报告",
+    "分析",
+    "汇总",
+    "重复出现",
+    "重复问题",
+)
+
+STRUCTURED_ACTION_TERMS = (
+    "排序",
+    "倒序",
+    "分类",
+    "分组",
+    "聚合",
+    "汇总",
+    "统计",
+    "列出",
+    "清单",
 )
 
 EMPLOYEE_PATTERNS = (
@@ -100,6 +133,40 @@ def classify_intent(query: str) -> RouteDecision:
             confidence=0.95,
             normalized_query=normalized_query,
             reason="检测到高风险操作请求",
+        )
+
+    action_count = sum(
+        term in normalized_query for term in COMPLEX_ACTION_TERMS
+    )
+    has_complex_result = any(
+        term in normalized_query for term in COMPLEX_RESULT_TERMS
+    )
+    has_structured_action = any(
+        term in normalized_query for term in STRUCTURED_ACTION_TERMS
+    )
+    has_employee_ticket_entities = (
+        "工单" in normalized_query
+        and any(
+            term in normalized_query
+            for term in ("员工", "人员", "部门")
+        )
+    )
+
+    if (
+        "工单" in normalized_query
+        and (
+            (action_count >= 2 and has_complex_result)
+            or (
+                has_employee_ticket_entities
+                and has_structured_action
+            )
+        )
+    ):
+        return RouteDecision(
+            intent=Intent.COMPLEX_TASK,
+            confidence=0.92,
+            normalized_query=normalized_query,
+            reason="检测到需要多步骤规划和汇总的复杂任务",
         )
 
     if TICKET_NO_PATTERN.search(normalized_query) or (

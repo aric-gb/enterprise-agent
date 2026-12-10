@@ -3,13 +3,16 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from typing import Any, Literal
+from uuid import UUID
 
 from sqlalchemy.orm import Session
 
 # 导入路由
 from app.agent.query_rewrite import rewrite_follow_up_query
 from app.agent.router import Intent, classify_intent
+from app.agent.profiles import AgentProfile, V3_PROFILE
 from app.agent.state import AgentState
+from app.agent.generic_task_graph import run_complex_task
 from app.llm.client import LLMClient
 from app.services.knowledge_service import (
     KnowledgeHit,
@@ -89,7 +92,15 @@ def create_router_node() -> Callable[[AgentState], dict[str, Any]]:
 
 def route_after_router(
     state: AgentState,
-) -> Literal["knowledge", "llm"]:
+    *,
+    planner_enabled: bool = True,
+) -> Literal["knowledge", "llm", "complex_task"]:
+    if (
+        planner_enabled
+        and state["intent"] == Intent.COMPLEX_TASK.value
+    ):
+        return "complex_task"
+
     if state["intent"] in {
         Intent.KNOWLEDGE_QA.value,
         Intent.MIXED.value,
@@ -98,6 +109,73 @@ def route_after_router(
         return "knowledge"
 
     return "llm"
+
+
+def create_complex_task_node(
+    db: Session,
+    retriever: KnowledgeRetriever = search_knowledge,
+    planner_client: LLMClient | None = None,
+    profile: AgentProfile = V3_PROFILE,
+):
+    def complex_task_node(state: AgentState) -> dict[str, Any]:
+        if not state.get("actor_employee_id"):
+            return {
+                "messages": [
+                    {
+                        "role": "assistant",
+                        "content": "复杂任务需要当前登录员工身份，请重新选择员工后重试。",
+                    }
+                ],
+                "task_status": "waiting_human",
+                "termination_reason": "missing_actor",
+            }
+
+        result = run_complex_task(
+            db,
+            objective=state["messages"][-1]["content"],
+            actor_employee_id=state["actor_employee_id"],
+            session_id=(
+                UUID(state["session_id"])
+                if state.get("session_id")
+                else None
+            ),
+            planner_client=planner_client,
+            knowledge_retriever=retriever,
+            profile=profile,
+        )
+
+        if result.status in {"completed", "partial"}:
+            reply = result.report_markdown or (
+                f"任务已执行，状态为 {result.status}。"
+            )
+            if result.status == "partial":
+                reply += (
+                    "\n\n> 部分步骤未完全通过验证，请查看执行结果。"
+                )
+        else:
+            reply = (
+                f"复杂任务 {result.task_id} 未完成，状态为 "
+                f"{result.status}，原因：{result.termination_reason}。"
+            )
+
+        return {
+            "messages": [
+                {
+                    "role": "assistant",
+                    "content": reply,
+                }
+            ],
+            "tool_trace": result.tool_trace,
+            "knowledge_hits": result.sources,
+            "task_id": str(result.task_id),
+            "task_status": result.status,
+            "task_plan": result.plan,
+            "report_markdown": result.report_markdown or "",
+            "task_verification": result.verification,
+            "termination_reason": result.termination_reason or "",
+        }
+
+    return complex_task_node
 
 
 def create_knowledge_node(
@@ -186,6 +264,8 @@ def _assistant_message_to_dict(message) -> dict[str, Any]:
 
 def create_llm_node(
     client: LLMClient,
+    *,
+    max_invalid_response_retries: int = 0,
 ) -> Callable[[AgentState], dict[str, Any]]:
     def llm_node(state: AgentState) -> dict[str, Any]:
         knowledge_context = state.get("knowledge_context", "")
@@ -200,27 +280,34 @@ def create_llm_node(
                 ),
             }
 
-        response = client.complete(
-            working_messages,
-            tools=TOOL_SCHEMAS,
-        )
+        llm_rounds = state.get("llm_rounds", 0)
 
-        message = response.choices[0].message
-        llm_rounds = state.get("llm_rounds", 0) + 1
+        for attempt in range(max_invalid_response_retries + 1):
+            response = client.complete(
+                working_messages,
+                tools=TOOL_SCHEMAS,
+            )
 
-        try:
-            normalized_message = _assistant_message_to_dict(message)
-        except (AttributeError, TypeError, ValueError):
-            return {
-                "messages": [
-                    {
-                        "role": "assistant",
-                        "content": INVALID_LLM_RESPONSE_MESSAGE,
-                    }
-                ],
-                "llm_rounds": llm_rounds,
-                "termination_reason": "invalid_llm_response",
-            }
+            message = response.choices[0].message
+            llm_rounds += 1
+
+            try:
+                normalized_message = _assistant_message_to_dict(message)
+                break
+            except (AttributeError, TypeError, ValueError):
+                if attempt < max_invalid_response_retries:
+                    continue
+
+                return {
+                    "messages": [
+                        {
+                            "role": "assistant",
+                            "content": INVALID_LLM_RESPONSE_MESSAGE,
+                        }
+                    ],
+                    "llm_rounds": llm_rounds,
+                    "termination_reason": "invalid_llm_response",
+                }
 
         return {
             "messages": [normalized_message],

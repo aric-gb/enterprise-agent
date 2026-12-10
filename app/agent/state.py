@@ -24,3 +24,12 @@ class AgentState(TypedDict):
     tool_rounds: int
     tool_call_counts: dict[str, int]
     termination_reason: str
+
+    session_id: str
+    actor_employee_id: int | None
+    task_id: str
+    task_status: str
+    task_plan: dict[str, Any] | None
+    report_markdown: str
+    task_verification: dict[str, Any] | None
+    safety_decision: str
