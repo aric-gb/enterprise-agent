@@ -238,4 +238,3 @@ def get_task_for_actor(
         raise TaskPermissionError("无权访问其他员工的任务")
 
     return task
-

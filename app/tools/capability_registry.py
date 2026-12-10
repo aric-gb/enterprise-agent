@@ -436,4 +436,3 @@ def execute_capability(
             },
         )
         return result
-

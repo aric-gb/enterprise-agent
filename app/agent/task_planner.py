@@ -390,4 +390,3 @@ def generate_replan(
         return result
     except (ValueError, ValidationError, json.JSONDecodeError):
         return None
-

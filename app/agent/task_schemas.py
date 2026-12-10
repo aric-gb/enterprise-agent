@@ -99,4 +99,3 @@ class FinalVerification(BaseModel):
 class ReplanResult(BaseModel):
     reason: str = Field(min_length=2)
     steps: list[PlanStep] = Field(min_length=1, max_length=8)
-

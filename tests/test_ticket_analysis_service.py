@@ -168,4 +168,3 @@ def test_aggregate_groups_by_employee_and_category() -> None:
         and group["count"] == 0
         for group in result["groups"]
     )
-

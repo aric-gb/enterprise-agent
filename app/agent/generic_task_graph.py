@@ -860,4 +860,3 @@ def run_complex_task(
                 result,
                 trace_id=get_current_trace_id(),
             )
-

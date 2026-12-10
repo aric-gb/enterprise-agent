@@ -122,7 +122,6 @@ def test_complex_task_executes_and_verifies_report() -> None:
         if task_id:
             cleanup_task(task_id)
 
-
 def test_failed_step_is_retried_once(monkeypatch) -> None:
     original_execute_capability = generic_task_graph.execute_capability
     attempts = {"S1": 0}

@@ -481,4 +481,3 @@ def detect_recurring_issues(
         )
 
     return recurring
-

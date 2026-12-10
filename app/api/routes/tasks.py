@@ -168,4 +168,3 @@ def get_task_report_api(
         status=task.status,
         report_markdown=task.report_markdown,
     )
-

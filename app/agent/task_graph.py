@@ -638,4 +638,3 @@ def run_complex_task(
         tool_trace=list(result.get("tool_trace", [])),
         sources=list(result.get("sources", [])),
     )
-

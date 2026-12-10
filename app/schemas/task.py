@@ -45,4 +45,3 @@ class TaskReportResponse(BaseModel):
     task_id: UUID
     status: str
     report_markdown: str
-
