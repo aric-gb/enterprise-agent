@@ -41,6 +41,7 @@ COPY migrations ./migrations
 COPY app ./app
 COPY frontend ./frontend
 COPY scripts ./scripts
+COPY evaluation ./evaluation
 COPY data ./data
 
 
