@@ -58,7 +58,7 @@ docker compose stop
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-当前结果：`113 passed`。
+当前结果：`127 passed`。
 
 GitHub Actions 会在 Python 3.13 + pgvector/PostgreSQL 16 环境中执行数据库迁移、
 写入确定性种子数据并运行全量测试。

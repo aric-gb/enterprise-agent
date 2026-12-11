@@ -68,6 +68,31 @@ class Settings(BaseSettings):
     rag_reranker_timeout_seconds: float = Field(default=30.0, gt=0.0)
     rag_reranker_max_retries: int = Field(default=1, ge=0)
 
+    # 身份认证：关闭时保留旧版开发兼容；生产环境必须开启。
+    auth_enabled: bool = False
+    auth_dev_token_enabled: bool = False
+    auth_jwt_secret: SecretStr = SecretStr("")
+    auth_jwt_issuer: str = "enterprise-agent-dev"
+    auth_jwt_audience: str = "enterprise-agent-api"
+    auth_jwks_url: str = ""
+    auth_employee_id_claim: str = "employee_id"
+    auth_email_claim: str = "email"
+    auth_leeway_seconds: int = Field(default=30, ge=0, le=300)
+    auth_dev_token_ttl_seconds: int = Field(
+        default=3_600,
+        ge=60,
+        le=86_400,
+    )
+
+    # API 限流：按认证员工限流，未认证时退化为按客户端地址限流。
+    rate_limit_enabled: bool = True
+    rate_limit_chat_per_minute: int = Field(default=120, ge=1)
+    rate_limit_task_per_minute: int = Field(default=20, ge=1)
+
+    # 工具执行软超时。超时后 API 停止等待，但无法强制终止已进入的线程。
+    tool_timeout_seconds: float = Field(default=20.0, gt=0.0)
+    tool_timeout_max_workers: int = Field(default=8, ge=1, le=64)
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",

@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 class TaskCreateRequest(BaseModel):
     objective: str = Field(min_length=5, max_length=2000)
-    actor_employee_id: int = Field(ge=1)
+    actor_employee_id: int | None = Field(default=None, ge=1)
     session_id: UUID | None = None
 
 

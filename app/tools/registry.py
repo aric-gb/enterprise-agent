@@ -7,6 +7,7 @@ from typing import Any, Callable
 from sqlalchemy.orm import Session
 
 from app.observability import agent_span, mark_span_status
+from app.tools.execution import ToolTimeoutError, run_with_timeout
 from app.tools.employee_tools import get_employee
 from app.tools.ticket_tools import create_ticket, get_ticket
 
@@ -24,6 +25,7 @@ class ToolSpec:
     schema: dict[str, Any]
     handler: ToolHandler
     requires_actor: bool = False
+    timeout_seconds: float | None = None
 
 
 GET_EMPLOYEE_SCHEMA = {
@@ -164,7 +166,7 @@ def _execute_tool_impl(
             "工具参数必须是 JSON 对象",
         )
 
-    try:
+    def invoke() -> dict[str, Any]:
         if spec.requires_actor:
             return spec.handler(
                 db=db,
@@ -173,6 +175,18 @@ def _execute_tool_impl(
             )
 
         return spec.handler(db=db, **arguments)
+
+    try:
+        return run_with_timeout(
+            invoke,
+            timeout_seconds=spec.timeout_seconds,
+            tool_name=tool_name,
+        )
+    except ToolTimeoutError as exc:
+        raise ToolExecutionError(
+            "tool_timeout",
+            str(exc),
+        ) from exc
     except TypeError as exc:
         raise ToolExecutionError(
             "invalid_tool_arguments",

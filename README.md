@@ -310,6 +310,81 @@ agent_task_steps
 
 触发执行预算、重复调用、非法工具参数或模型响应格式异常时，Agent 会进入受控 Fallback，并通过 `termination_reason` 返回原因。
 
+## 身份与运行安全
+
+### SSO / JWT
+
+身份认证默认关闭，以保持本地旧接口兼容。生产或内网演示环境应设置：
+
+```dotenv
+AUTH_ENABLED=true
+AUTH_DEV_TOKEN_ENABLED=false
+AUTH_JWT_ISSUER=https://sso.example.com/realms/company
+AUTH_JWT_AUDIENCE=enterprise-agent-api
+AUTH_JWKS_URL=https://sso.example.com/realms/company/protocol/openid-connect/certs
+AUTH_EMPLOYEE_ID_CLAIM=employee_id
+AUTH_EMAIL_CLAIM=email
+```
+
+SSO/OIDC 登录由企业身份平台完成。FastAPI 使用 JWKS 验证 RS256 JWT 的签名、
+签发方、受众和过期时间，再通过 token 中的员工编号或邮箱查询数据库员工。
+认证开启后，服务端始终使用 token 身份，客户端传入的 `actor_employee_id`
+会被覆盖，不能用于冒充其他员工。
+
+本地没有 SSO 时可临时启用开发 token：
+
+```dotenv
+AUTH_ENABLED=true
+AUTH_DEV_TOKEN_ENABLED=true
+AUTH_JWT_SECRET=replace_with_at_least_32_random_characters
+```
+
+```text
+POST /api/auth/dev-token
+GET  /api/auth/me
+```
+
+开发 token 允许按员工编号签发身份，仅用于本机演示，生产环境必须关闭。
+JWT 只证明“当前是谁”；工单和任务权限仍由数据库中的员工、部门、角色以及
+工具层权限矩阵决定。
+
+### 请求限流
+
+聊天和任务接口按认证员工限流；认证关闭时退化为按客户端地址限流。超过限制时
+返回 `429`，并携带 `Retry-After`。相关配置：
+
+```dotenv
+RATE_LIMIT_ENABLED=true
+RATE_LIMIT_CHAT_PER_MINUTE=120
+RATE_LIMIT_TASK_PER_MINUTE=20
+```
+
+当前实现是单进程内存滑动窗口，适合本地和单实例演示。多副本部署应把计数迁移到
+Redis，否则每个 API 实例会独立计数。
+
+### 工具超时
+
+普通工具和复杂任务能力都通过统一执行器设置软超时：
+
+```dotenv
+TOOL_TIMEOUT_SECONDS=20
+TOOL_TIMEOUT_MAX_WORKERS=8
+```
+
+超时后 API 停止等待并进入受控 Fallback。Python 线程无法被安全强制终止，
+因此阻塞线程仍可能自然结束；生产环境应由独立 Worker 进程设置硬超时。
+
+### 日志与 Trace 脱敏
+
+日志过滤器与 Trace 存储会统一脱敏：
+
+- Authorization、Cookie、密码、API Key、Token 和 Secret。
+- 邮箱、手机号和中国身份证号。
+- 异常堆栈中的同类敏感文本。
+
+Token 用量计数不属于敏感字段，仍会保留。生产环境同时建议设置
+`OTEL_CAPTURE_CONTENT=false`，只记录内容哈希或摘要。
+
 ## 测试与评测
 
 运行全量测试：
@@ -321,7 +396,7 @@ agent_task_steps
 当前结果：
 
 ```text
-113 passed
+127 passed
 ```
 
 运行统一四模式检索评测：

@@ -13,6 +13,7 @@ API_BASE_URL = os.getenv(
     "API_BASE_URL",
     "http://127.0.0.1:8000",
 ).rstrip("/")
+STATIC_ACCESS_TOKEN = os.getenv("ACCESS_TOKEN", "").strip()
 
 
 st.set_page_config(
@@ -67,6 +68,26 @@ def load_employees() -> list[dict]:
         return response.json()
 
 
+@st.cache_data(ttl=3_000, show_spinner=False)
+def get_auth_headers(employee_id: int) -> dict[str, str]:
+    if STATIC_ACCESS_TOKEN:
+        return {"Authorization": f"Bearer {STATIC_ACCESS_TOKEN}"}
+
+    try:
+        with httpx.Client(timeout=10) as client:
+            response = client.post(
+                f"{API_BASE_URL}/api/auth/dev-token",
+                json={"employee_id": employee_id},
+            )
+            if response.status_code in {403, 404}:
+                return {}
+            response.raise_for_status()
+            token = response.json()["access_token"]
+            return {"Authorization": f"Bearer {token}"}
+    except (httpx.HTTPError, KeyError, ValueError):
+        return {}
+
+
 def build_agent_message(
     message: str,
     employee: dict,
@@ -105,6 +126,7 @@ def stream_chat_message(
             f"{API_BASE_URL}/api/chat/stream",
             params={"stream_id": str(uuid4())},
             json=payload,
+            headers=get_auth_headers(employee["employee_id"]),
         ) as response:
             response.raise_for_status()
             for line in response.iter_lines():
@@ -117,6 +139,7 @@ def load_task(task_id: str, employee_id: int) -> dict:
         response = client.get(
             f"{API_BASE_URL}/api/tasks/{task_id}",
             params={"actor_employee_id": employee_id},
+            headers=get_auth_headers(employee_id),
         )
         response.raise_for_status()
         return response.json()

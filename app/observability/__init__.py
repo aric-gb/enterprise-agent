@@ -13,6 +13,7 @@ from app.observability.tracing import (
     trace_request_context,
     unsubscribe_live_trace,
 )
+from app.observability.redaction import install_log_redaction
 
 __all__ = [
     "agent_span",
@@ -20,6 +21,7 @@ __all__ = [
     "configure_tracing",
     "get_current_trace_id",
     "get_trace_detail",
+    "install_log_redaction",
     "live_trace_context",
     "list_traces",
     "mark_span_status",

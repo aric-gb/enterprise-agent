@@ -5,7 +5,6 @@ import json
 import logging
 import os
 import queue
-import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -24,19 +23,9 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor, SpanProcessor
 from opentelemetry.sdk.trace.sampling import ParentBased, TraceIdRatioBased
 from opentelemetry.trace import Span, SpanKind, Status, StatusCode
 
-logger = logging.getLogger(__name__)
+from app.observability.redaction import redact_data, redact_text
 
-_SENSITIVE_KEY_PATTERN = re.compile(
-    r"(authorization|api[_-]?key|password|passwd|secret|access[_-]?token|"
-    r"refresh[_-]?token|session[_-]?token)",
-    re.IGNORECASE,
-)
-_TOKEN_METRIC_KEYS = {
-    "token_usage",
-    "input_tokens",
-    "output_tokens",
-    "total_tokens",
-}
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -69,23 +58,7 @@ def _capture_content() -> bool:
 
 
 def _redact(value: Any) -> Any:
-    if isinstance(value, Mapping):
-        result: dict[str, Any] = {}
-        for key, child in value.items():
-            key_text = str(key)
-            if (
-                key_text not in _TOKEN_METRIC_KEYS
-                and _SENSITIVE_KEY_PATTERN.search(key_text)
-            ):
-                result[key_text] = "[REDACTED]"
-            else:
-                result[key_text] = _redact(child)
-        return result
-
-    if isinstance(value, (list, tuple)):
-        return [_redact(child) for child in value]
-
-    return value
+    return redact_data(value)
 
 
 def _json_safe(value: Any, *, max_chars: int = 1_200) -> str:
@@ -93,7 +66,7 @@ def _json_safe(value: Any, *, max_chars: int = 1_200) -> str:
         return ""
 
     if isinstance(value, str):
-        text = value
+        text = redact_text(value)
     else:
         try:
             text = json.dumps(
@@ -353,10 +326,11 @@ def agent_span(
         try:
             yield span
         except Exception as exc:
+            error_message = redact_text(str(exc))
             span.set_attribute("agent.status", "failed")
-            span.set_attribute("error", str(exc))
+            span.set_attribute("error", error_message)
             span.set_attribute("error.type", type(exc).__name__)
-            span.set_status(Status(StatusCode.ERROR, str(exc)))
+            span.set_status(Status(StatusCode.ERROR, error_message))
             raise
         finally:
             latency_ms = round((time.perf_counter() - started) * 1_000, 3)
@@ -387,7 +361,7 @@ def mark_span_status(
         span.set_status(Status(StatusCode.OK))
         return
 
-    message = error or "execution failed"
+    message = redact_text(error or "execution failed")
     span.set_attribute("error", message)
     if error_type:
         span.set_attribute("error.type", error_type)

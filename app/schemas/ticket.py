@@ -15,7 +15,7 @@ class TicketCreateInput(BaseModel):
 
 
 class TicketCreateApiInput(TicketCreateInput):
-    actor_employee_id: int = Field(ge=1)
+    actor_employee_id: int | None = Field(default=None, ge=1)
 
 
 class TicketLookupInput(BaseModel):

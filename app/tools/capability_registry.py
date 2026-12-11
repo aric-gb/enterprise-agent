@@ -15,6 +15,8 @@ from app.services.ticket_analysis_service import (
     list_department_employees,
     list_recent_tickets,
 )
+from app.tools.execution import ToolTimeoutError, run_with_timeout
+from app.tools.registry import ToolExecutionError
 
 
 class ListTicketsInput(BaseModel):
@@ -120,6 +122,7 @@ class CapabilitySpec:
     output_example: dict[str, Any]
     read_only: bool
     retryable: bool
+    timeout_seconds: float | None
     handler: Callable[[CapabilityContext, BaseModel], CapabilityResult]
 
 
@@ -264,6 +267,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_list_department_employees_handler,
     ),
     "list_tickets": CapabilitySpec(
@@ -297,6 +301,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_list_tickets_handler,
     ),
     "aggregate_tickets": CapabilitySpec(
@@ -321,6 +326,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_aggregate_tickets_handler,
     ),
     "detect_recurring_issues": CapabilitySpec(
@@ -334,6 +340,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_detect_recurring_handler,
     ),
     "search_knowledge": CapabilitySpec(
@@ -347,6 +354,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_search_knowledge_handler,
     ),
     "generate_report": CapabilitySpec(
@@ -359,6 +367,7 @@ CAPABILITY_REGISTRY: dict[str, CapabilitySpec] = {
         },
         read_only=True,
         retryable=True,
+        timeout_seconds=None,
         handler=_generate_report_handler,
     ),
 }
@@ -417,11 +426,32 @@ def execute_capability(
         },
         input_max_chars=16_000,
     ) as span:
-        result = _execute_capability_impl(
-            context,
-            tool_name=tool_name,
-            arguments=arguments,
-        )
+        capability = CAPABILITY_REGISTRY.get(tool_name)
+        try:
+            result = run_with_timeout(
+                lambda: _execute_capability_impl(
+                    context,
+                    tool_name=tool_name,
+                    arguments=arguments,
+                ),
+                timeout_seconds=(
+                    capability.timeout_seconds
+                    if capability is not None
+                    else None
+                ),
+                tool_name=tool_name,
+            )
+        except ToolTimeoutError as exc:
+            mark_span_status(
+                span,
+                success=False,
+                error=str(exc),
+                error_type="tool_timeout",
+            )
+            raise ToolExecutionError(
+                "tool_timeout",
+                str(exc),
+            ) from exc
         mark_span_status(
             span,
             success=True,

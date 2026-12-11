@@ -37,6 +37,12 @@ from app.schemas.chat import (
     ToolTraceItem,
 )
 from app.schemas.ticket import TicketInfo
+from app.security import (
+    Principal,
+    enforce_chat_rate_limit,
+    get_current_principal,
+    resolve_actor_employee_id,
+)
 from app.services.conversation_service import (
     ConversationSessionNotFound,
     append_turn,
@@ -80,6 +86,7 @@ def _execute_chat(
     db: Session,
     client: LLMClient,
     knowledge_search: KnowledgeSearch,
+    actor_employee_id: int | None,
 ) -> ChatResponse:
     session = get_or_create_session(
         db,
@@ -99,7 +106,7 @@ def _execute_chat(
         knowledge_retriever=knowledge_search,
         conversation_history=history_selection.messages,
         conversation_summary=history_selection.summary,
-        actor_employee_id=payload.actor_employee_id,
+        actor_employee_id=actor_employee_id,
         session_id=session.id,
     )
     sources = [
@@ -152,13 +159,20 @@ def chat_api(
     db: Session = Depends(get_db),
     client: LLMClient = Depends(get_chat_llm_client),
     knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
+    principal: Principal | None = Depends(get_current_principal),
+    _: None = Depends(enforce_chat_rate_limit),
 ) -> ChatResponse:
+    actor_employee_id = resolve_actor_employee_id(
+        payload.actor_employee_id,
+        principal,
+    )
     try:
         return _execute_chat(
             payload,
             db,
             client,
             knowledge_search,
+            actor_employee_id,
         )
 
     except ConversationSessionNotFound as exc:
@@ -186,6 +200,7 @@ def _execute_stream_chat(
     payload: ChatRequest,
     client: LLMClient,
     knowledge_search: KnowledgeSearch,
+    actor_employee_id: int | None,
 ) -> ChatResponse:
     with SessionLocal() as db:
         try:
@@ -194,6 +209,7 @@ def _execute_stream_chat(
                 db,
                 client,
                 knowledge_search,
+                actor_employee_id,
             )
         except Exception:
             db.rollback()
@@ -210,7 +226,13 @@ def chat_stream_api(
     stream_id: UUID = Query(),
     client: LLMClient = Depends(get_chat_llm_client),
     knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
+    principal: Principal | None = Depends(get_current_principal),
+    _: None = Depends(enforce_chat_rate_limit),
 ) -> StreamingResponse:
+    actor_employee_id = resolve_actor_employee_id(
+        payload.actor_employee_id,
+        principal,
+    )
     run_id = str(stream_id)
     stream_started_monotonic = time.perf_counter()
 
@@ -227,7 +249,7 @@ def chat_stream_api(
                     kind=SpanKind.SERVER,
                     input_data={
                         "message": payload.message,
-                        "actor_employee_id": payload.actor_employee_id,
+                        "actor_employee_id": actor_employee_id,
                     },
                     publish_live=False,
                 ) as root_span:
@@ -259,6 +281,7 @@ def chat_stream_api(
                                 payload,
                                 client,
                                 knowledge_search,
+                                actor_employee_id,
                             )
                     except ConversationSessionNotFound as exc:
                         mark_span_status(

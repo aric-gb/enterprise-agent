@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from pydantic import BaseModel
 
-from app.api.routes import chat, employees, observability, tasks, tickets
-from app.observability import configure_tracing
+from app.api.routes import auth, chat, employees, observability, tasks, tickets
+from app.observability import configure_tracing, install_log_redaction
 
 
 class HealthResponse(BaseModel):
@@ -11,6 +11,7 @@ class HealthResponse(BaseModel):
 
 
 configure_tracing()
+install_log_redaction()
 
 app = FastAPI(
     title="Enterprise Service Desk Agent",
@@ -22,6 +23,7 @@ FastAPIInstrumentor.instrument_app(
     excluded_urls="/health,/docs,/openapi.json,/redoc",
 )
 
+app.include_router(auth.router)
 app.include_router(employees.router)
 app.include_router(tickets.router)
 app.include_router(chat.router)

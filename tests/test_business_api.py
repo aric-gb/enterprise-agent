@@ -94,7 +94,7 @@ def test_create_ticket_api_requires_actor_identity() -> None:
         },
     )
 
-    assert response.status_code == 422
+    assert response.status_code == 401
 
 
 def test_create_ticket_api_rejects_cross_employee_request() -> None:

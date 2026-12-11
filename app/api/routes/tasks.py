@@ -20,6 +20,12 @@ from app.schemas.task import (
     TaskReportResponse,
     TaskStepInfo,
 )
+from app.security import (
+    Principal,
+    enforce_task_rate_limit,
+    get_current_principal,
+    resolve_actor_employee_id,
+)
 from app.services.task_service import (
     TaskNotFoundError,
     TaskPermissionError,
@@ -76,12 +82,23 @@ def create_task_api(
     db: Session = Depends(get_db),
     planner_client: LLMClient = Depends(get_chat_llm_client),
     knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
+    principal: Principal | None = Depends(get_current_principal),
+    _: None = Depends(enforce_task_rate_limit),
 ) -> TaskInfo:
+    actor_employee_id = resolve_actor_employee_id(
+        payload.actor_employee_id,
+        principal,
+    )
+    if actor_employee_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="缺少当前员工身份",
+        )
     try:
         result = run_complex_task(
             db,
             objective=payload.objective,
-            actor_employee_id=payload.actor_employee_id,
+            actor_employee_id=actor_employee_id,
             session_id=payload.session_id,
             planner_client=planner_client,
             knowledge_retriever=knowledge_search,
@@ -89,7 +106,7 @@ def create_task_api(
         task = get_task_for_actor(
             db,
             task_id=result.task_id,
-            actor_employee_id=payload.actor_employee_id,
+            actor_employee_id=actor_employee_id,
         )
     except TaskPermissionError as exc:
         raise HTTPException(
@@ -111,9 +128,19 @@ def create_task_api(
 @router.get("/{task_id}", response_model=TaskInfo)
 def get_task_api(
     task_id: UUID,
-    actor_employee_id: int = Query(ge=1),
+    actor_employee_id: int | None = Query(default=None, ge=1),
     db: Session = Depends(get_db),
+    principal: Principal | None = Depends(get_current_principal),
 ) -> TaskInfo:
+    actor_employee_id = resolve_actor_employee_id(
+        actor_employee_id,
+        principal,
+    )
+    if actor_employee_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="缺少当前员工身份",
+        )
     try:
         task = get_task_for_actor(
             db,
@@ -137,9 +164,19 @@ def get_task_api(
 @router.get("/{task_id}/report", response_model=TaskReportResponse)
 def get_task_report_api(
     task_id: UUID,
-    actor_employee_id: int = Query(ge=1),
+    actor_employee_id: int | None = Query(default=None, ge=1),
     db: Session = Depends(get_db),
+    principal: Principal | None = Depends(get_current_principal),
 ) -> TaskReportResponse:
+    actor_employee_id = resolve_actor_employee_id(
+        actor_employee_id,
+        principal,
+    )
+    if actor_employee_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="缺少当前员工身份",
+        )
     try:
         task = get_task_for_actor(
             db,
