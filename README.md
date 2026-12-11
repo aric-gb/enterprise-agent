@@ -1,5 +1,8 @@
 Enterprise IT Service Desk Agent | 面向企业 IT 服务台场景的工程化 RAG + Agent 原型
+
+
 [业务流程图.png]
+
 ## ✨ 简介
 
 `enterprise-agent` 是一套面向企业 IT 服务台场景、可本地快速部署的 RAG Agent 原型。融合知识库问答、员工信息查询、工单管理、多轮对话、权限管控与异常安全兜底，基于 FastAPI + LangGraph 构建，提供完整可运行的后端服务与 Streamlit 交互前端。
