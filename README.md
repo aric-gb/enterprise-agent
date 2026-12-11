@@ -11,8 +11,12 @@ Enterprise IT Service Desk Agent | 面向企业 IT 服务台场景的工程化 R
 
 用户输入经过查询改写、意图路由分发到不同处理链路：普通闲聊直接交由大模型；制度类问题走混合检索 RAG；员工、工单类请求调用业务工具；复杂任务自动规划分步执行；高风险请求进行安全拦截与提示。最终返回回答、引用来源、工具执行轨迹与终止原因。
 
-真实运行细节：
+运行过程：
+
 <img width="692" height="329" alt="image" src="https://github.com/user-attachments/assets/debee8ca-f4d2-46d6-9252-3fda1fb294c6" />
+
+链路跟踪：
+
 <img width="692" height="163" alt="image" src="https://github.com/user-attachments/assets/129d66d5-1eeb-4aff-8bd9-291f11549299" />
 
 
