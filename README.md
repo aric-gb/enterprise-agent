@@ -25,10 +25,10 @@ Enterprise IT Service Desk Agent | 面向企业 IT 服务台场景的工程化 R
 <img width="500" height="524" alt="image" src="https://github.com/user-attachments/assets/5cab3a25-eb02-4de2-9f4b-c04be15a046f" />
 
 业务流程图：
-<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/3c2056b0-dcc0-4a4c-94ea-09dd0b59a93e" />
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/3c2056b0-dcc0-4a4c-94ea-09dd0b59a93e" />
 
 系统框架图：
-<img width="600" height="640" alt="image" src="https://github.com/user-attachments/assets/f23df135-0280-4368-86d3-231d2e8db34c" />
+<img width="800" height="640" alt="image" src="https://github.com/user-attachments/assets/f23df135-0280-4368-86d3-231d2e8db34c" />
 
 
 ## 🚀 主要特性
