@@ -3,11 +3,13 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from fastapi import HTTPException, status
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from sqlalchemy import select
 
 from app.config import Settings
+from app.api.dependencies import get_chat_llm_client
 from app.db.models import Employee
 from app.db.session import SessionLocal
 from app.main import app
@@ -101,6 +103,17 @@ def test_enabled_auth_rejects_request_without_bearer_token(
     )
     get_jwt_service.cache_clear()
     client = TestClient(app)
+    llm_dependency_called = False
+
+    def unavailable_llm():
+        nonlocal llm_dependency_called
+        llm_dependency_called = True
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="LLM unavailable",
+        )
+
+    app.dependency_overrides[get_chat_llm_client] = unavailable_llm
 
     try:
         response = client.post(
@@ -109,7 +122,9 @@ def test_enabled_auth_rejects_request_without_bearer_token(
         )
         assert response.status_code == 401
         assert response.headers["www-authenticate"] == "Bearer"
+        assert llm_dependency_called is False
     finally:
+        app.dependency_overrides.clear()
         get_jwt_service.cache_clear()
 
 

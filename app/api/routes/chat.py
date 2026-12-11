@@ -157,10 +157,10 @@ def _execute_chat(
 def chat_api(
     payload: ChatRequest,
     db: Session = Depends(get_db),
-    client: LLMClient = Depends(get_chat_llm_client),
-    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
     principal: Principal | None = Depends(get_current_principal),
     _: None = Depends(enforce_chat_rate_limit),
+    client: LLMClient = Depends(get_chat_llm_client),
+    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
 ) -> ChatResponse:
     actor_employee_id = resolve_actor_employee_id(
         payload.actor_employee_id,
@@ -224,10 +224,10 @@ def _json_line(event: dict[str, Any]) -> str:
 def chat_stream_api(
     payload: ChatRequest,
     stream_id: UUID = Query(),
-    client: LLMClient = Depends(get_chat_llm_client),
-    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
     principal: Principal | None = Depends(get_current_principal),
     _: None = Depends(enforce_chat_rate_limit),
+    client: LLMClient = Depends(get_chat_llm_client),
+    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
 ) -> StreamingResponse:
     actor_employee_id = resolve_actor_employee_id(
         payload.actor_employee_id,

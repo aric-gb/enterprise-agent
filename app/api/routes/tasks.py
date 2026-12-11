@@ -80,10 +80,10 @@ def task_to_info(
 def create_task_api(
     payload: TaskCreateRequest,
     db: Session = Depends(get_db),
-    planner_client: LLMClient = Depends(get_chat_llm_client),
-    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
     principal: Principal | None = Depends(get_current_principal),
     _: None = Depends(enforce_task_rate_limit),
+    planner_client: LLMClient = Depends(get_chat_llm_client),
+    knowledge_search: KnowledgeSearch = Depends(get_knowledge_search),
 ) -> TaskInfo:
     actor_employee_id = resolve_actor_employee_id(
         payload.actor_employee_id,
