@@ -1,8 +1,6 @@
 Enterprise IT Service Desk Agent | 面向企业 IT 服务台场景的工程化 RAG + Agent 原型
 
 
-[业务流程图.png]
-
 ## ✨ 简介
 
 `enterprise-agent` 是一套面向企业 IT 服务台场景、可本地快速部署的 RAG Agent 原型。融合知识库问答、员工信息查询、工单管理、多轮对话、权限管控与异常安全兜底，基于 FastAPI + LangGraph 构建，提供完整可运行的后端服务与 Streamlit 交互前端。
@@ -12,6 +10,11 @@ Enterprise IT Service Desk Agent | 面向企业 IT 服务台场景的工程化 R
 ## 🧩 核心思路
 
 用户输入经过查询改写、意图路由分发到不同处理链路：普通闲聊直接交由大模型；制度类问题走混合检索 RAG；员工、工单类请求调用业务工具；复杂任务自动规划分步执行；高风险请求进行安全拦截与提示。最终返回回答、引用来源、工具执行轨迹与终止原因。
+
+检索链路：<img width="649" height="524" alt="image" src="https://github.com/user-attachments/assets/5cab3a25-eb02-4de2-9f4b-c04be15a046f" />
+业务流程图：<img width="2600" height="2140" alt="image" src="https://github.com/user-attachments/assets/3c2056b0-dcc0-4a4c-94ea-09dd0b59a93e" />
+系统框架图：<img width="2600" height="1640" alt="image" src="https://github.com/user-attachments/assets/f23df135-0280-4368-86d3-231d2e8db34c" />
+
 
 ## 🚀 主要特性
 
